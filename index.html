@@ -2,6 +2,7 @@
 <html lang="hy">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#474329">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Ari — floral atelier in Yerevan. Bouquets, arrangements and custom flowers with delivery.">
 <title>Ari Floral Atelier</title>
@@ -596,6 +597,50 @@ html[lang="hy"] :is(.eyebrow,.image-caption,.footer-column p,.copyright,.announc
 .preview .stage.has-zod{overflow:hidden;background:#3a0f19}
 .preview .stage img.zod{width:100%;height:100%;object-fit:cover;display:block}
 .service-grid .sv-link{margin-top:18px}
+
+/* ===== Colour refresh (Karinka, 2026-11-22): mocha green, soft sand, watermelon pink ===== */
+:root{--olive:#474329;--olive-dark:#38351f;--sand:#F0E5DB;--sand-2:#E7DACB;--pink:#FC75B4;
+  --wine:var(--olive);--wine-dark:var(--olive-dark);--ivory:var(--sand);--paper:var(--sand);--rose:var(--pink);
+  --bg:var(--sand);--surface:#F6EEE6;--surface-2:var(--sand-2);--ink:var(--olive);--muted:rgba(71,67,41,.72);--line:rgba(71,67,41,.18);
+  --accent:var(--olive);--accent-soft:#E9DFD2;--glacier:var(--olive);--gold:var(--olive);--cream:var(--sand);--blush:var(--sand-2);--brand:var(--olive);--brand-ink:var(--sand)}
+body{background:var(--sand);color:var(--olive)}
+::selection{background:var(--pink);color:#fff}
+/* header: olive band, cream logo, as in the new logo */
+header.bar{background:rgba(71,67,41,.97);color:var(--sand);border-bottom:0}
+header.bar a,header.bar button,header.bar select,header.bar .lbl,header.bar label{color:var(--sand)}
+header.bar select option{color:var(--olive)}
+header.bar :focus-visible{outline-color:var(--pink)}
+.mainnav a::after{background:var(--pink)}
+.logo .wm b.orn img.lg{height:84px}
+header.bar{border-bottom:1px solid rgba(240,229,219,.16)}
+.hero-stamp img.stw{width:62px}
+.announce{background:var(--olive-dark);color:var(--sand)}
+.cart-btn .cart-count,.cart-count{background:var(--pink);border-color:var(--pink);color:var(--olive-dark);font-weight:600}
+/* hero: olive panel, pink italic like "by Karina" */
+.hero-copy{background:var(--olive);color:var(--sand)}
+.hero-copy h1,.hero-copy .hero-desc{color:var(--sand)}
+.hero-copy h1 em{color:var(--pink)}
+.hero-copy .eyebrow{color:var(--pink)}
+.hero-copy .button.primary{background:var(--sand);border-color:var(--sand);color:var(--olive)}
+.hero-copy .button.primary:hover{background:#fff;border-color:#fff}
+.hero-copy .text-link{color:var(--sand);border-color:var(--pink);text-decoration-color:var(--pink)}
+.promise{background:var(--sand);border-color:var(--line)}
+/* sand page, olive type, pink only as accent lines */
+.eyebrow,.text-link,.tab[aria-selected="true"],.chip,.linkish{color:var(--olive)}
+.tab[aria-selected="true"]::after{background:var(--pink)}
+.text-link{text-decoration-color:var(--pink)}
+.button.primary,.btn.primary,.occ button[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:var(--sand)}
+.button.primary:hover,.btn.primary:hover{background:var(--olive-dark);border-color:var(--olive-dark)}
+.story{background:var(--sand-2)}
+.story-copy .mark2{background:var(--olive)}
+.custom-card{background:var(--olive);color:var(--sand)}
+.custom-card .eyebrow{color:var(--pink)}
+.custom-card h2,.custom-card p{color:var(--sand)}
+footer.foot{background:var(--olive-dark);color:var(--sand)}
+.footer-brand span,.footer-column p{color:var(--pink)}
+.preview .stage.has-zod{background:var(--olive-dark)}
+.hero-visual::after{background:linear-gradient(180deg,rgba(30,28,16,.18),transparent 30%,transparent 60%,rgba(30,28,16,.45))}
+@media (max-width:760px){.logo .wm b.orn img.lg{height:58px}.hero-stamp img.stw{width:44px}.hero-stamp span{margin-top:4px}}
 </style>
 </head>
 <body>
@@ -1130,7 +1175,7 @@ function renderChrome(){
   $("#brand-name").textContent="ծաղիկների ատելիե";$("#sig-tag").textContent="ծաղիկների ատելիե";
   const wm=LANG==="hy"?`<img class="wm-l wm-ay" src="ari-letter-ayb.svg" alt=""><span lang="hy">ՐԻ</span>`:`<img class="wm-l" src="ari-letter-a.svg" alt="">ri`;
   /* one logo for every language: ornate Ա + ՐԻ (Karinka, 2026-10-29) */
-const orn=dark=>`<img class="lg" src="${dark?"ari-logo-full-cream.png":"ari-logo-full-wine.png"}" alt="ARI by Karina · Yerevan">`;$("#wm-name").innerHTML=orn(false);$("#wm-name").className="orn";$("#wm-name").setAttribute("aria-label","Արի · Ari");$("#wm-name").setAttribute("aria-label","Արի · Ari");$("#sig-name").innerHTML=orn(true);$("#sig-name").className="orn";[["ann-1","ann1"],["ann-2","ann2"],["nav-shop","navShop"],["nav-story","navStory"],["nav-custom","navCustom"],["f-studio","fStudio"],["f-city","fCity"],["f-deliv","ann1"],["f-contact","fContact"]].forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.textContent=t(k);});
+const orn=dark=>`<img class="lg" src="ari-logo-2026-full-cream.png" alt="ARI by Karina · Yerevan">`;$("#wm-name").innerHTML=orn(false);$("#wm-name").className="orn";$("#wm-name").setAttribute("aria-label","Արի · Ari");$("#wm-name").setAttribute("aria-label","Արի · Ari");$("#sig-name").innerHTML=orn(true);$("#sig-name").className="orn";[["ann-1","ann1"],["ann-2","ann2"],["nav-shop","navShop"],["nav-story","navStory"],["nav-custom","navCustom"],["f-studio","fStudio"],["f-city","fCity"],["f-deliv","ann1"],["f-contact","fContact"]].forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.textContent=t(k);});
   updateBadge();
 }
 
@@ -1146,7 +1191,7 @@ function renderShop(){
       <p class="hero-desc">${t("h2Text")}</p>
       <div class="hero-actions"><a class="button primary" href="#collection" data-go="collection">${t("h2Btn")}<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round"/></svg></a><a class="text-link" href="#collection" data-go="custom">${t("h2Link")}</a></div>
     </div>
-    <div class="hero-visual"><img src="ari-hero.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1457089328109-e5d9bd499191?auto=format&fit=crop&w=1400&q=85'" alt="${esc(t("h2Alt"))}"><div class="hero-stamp" aria-hidden="true"><img class="stw" src="ari-logo-word-cream.png" alt=""><span>Est. 2026</span></div><p class="image-caption">${t("caption")}</p></div>
+    <div class="hero-visual"><img src="ari-hero.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1457089328109-e5d9bd499191?auto=format&fit=crop&w=1400&q=85'" alt="${esc(t("h2Alt"))}"><div class="hero-stamp" aria-hidden="true"><img class="stw" src="ari-logo-2026-mark-cream.png" alt=""><span>Est. 2026</span></div><p class="image-caption">${t("caption")}</p></div>
   </section>
   <section class="promise" aria-label="${esc(t("prLabel"))}"><p><span>01</span>${t("pr1")}</p><p><span>02</span>${t("pr2")}</p><p><span>03</span>${t("pr3")}</p></section>
   <section class="sec" id="collection">
@@ -1159,7 +1204,7 @@ function renderShop(){
   </section>
   <section class="story" id="story">
     <div class="story-image"><img src="https://images.unsplash.com/photo-1531120364508-a6b656c3e78d?auto=format&fit=crop&w=1200&q=85" alt="${esc(t("stAlt"))}" loading="lazy"></div>
-    <div class="story-copy"><img class="mark mark2" src="ari-logo-word-cream.png" alt=""><p class="eyebrow">${t("stEyebrow")}</p><h2>${t("stTitle")}</h2><p>${t("stText")}</p>
+    <div class="story-copy"><img class="mark mark2" src="ari-logo-2026-mark-cream.png" alt=""><p class="eyebrow">${t("stEyebrow")}</p><h2>${t("stTitle")}</h2><p>${t("stText")}</p>
       <a class="text-link dark" href="#collection" data-go="collection">${t("stLink")}<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round"/></svg></a></div>
   </section>
   <section class="sec"><div class="custom-card"><p class="eyebrow">${t("cuEyebrow")}</p><h2>${t("cuTitle")}</h2><p>${t("cuText")}</p>
