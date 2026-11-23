@@ -8,6 +8,7 @@
 <title>Ari Floral Atelier</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500;600&family=Noto+Serif+Armenian:wght@400;500&family=Noto+Sans+Armenian:wght@400;500;600&display=swap">
 <style>
 [hidden]{display:none!important}
@@ -641,6 +642,160 @@ footer.foot{background:var(--olive-dark);color:var(--sand)}
 .preview .stage.has-zod{background:var(--olive-dark)}
 .hero-visual::after{background:linear-gradient(180deg,rgba(30,28,16,.18),transparent 30%,transparent 60%,rgba(30,28,16,.45))}
 @media (max-width:760px){.logo .wm b.orn img.lg{height:58px}.hero-stamp img.stw{width:44px}.hero-stamp span{margin-top:4px}}
+/* ===== Editorial format (Karinka, 2026-11-23): full-bleed photo, mono captions, large serif statements, numbered rows ===== */
+:root{--mono:"IBM Plex Mono","Noto Sans Armenian",ui-monospace,monospace;--serif:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif}
+html[lang="hy"]{--mono:"Noto Sans Armenian","IBM Plex Mono",ui-monospace,monospace}
+.announce{display:none}
+/* header floats over the photo, turns olive once you scroll */
+header.bar{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:1px solid transparent;backdrop-filter:none;transition:background .35s,border-color .35s}
+header.bar.solid,body:not(.fs-home) header.bar{background:rgba(56,53,31,.94);border-bottom-color:rgba(240,229,219,.14);backdrop-filter:blur(8px)}
+body:not(.fs-home) main#app{padding-top:96px}
+.mainnav a,.prefs select,.cart-btn{font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:none}
+html[lang="hy"] .mainnav a{font-size:13px}
+.mainnav{flex-direction:column;align-items:flex-start;gap:2px}
+.mainnav a{padding:0;line-height:1.35}
+.mainnav a::after{display:none}
+.mainnav a:hover{color:var(--pink)}
+/* floating shop card */
+.fs-card{position:fixed;right:24px;top:108px;z-index:15;width:176px;height:122px;overflow:hidden;display:block;background:var(--olive-dark);color:var(--sand);text-decoration:none;transition:opacity .4s,transform .4s}
+.fs-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.fs-card:hover img{transform:scale(1.06)}
+.fs-card span{position:absolute;left:10px;bottom:6px;font:italic 400 30px/1 var(--serif);color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.fs-card.gone{opacity:0;transform:translateY(-8px);pointer-events:none}
+body:not(.fs-home) .fs-card{display:none}
+/* hero */
+.fs-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:var(--sand);overflow:hidden;background:var(--olive-dark)}
+.fs-hero .bg{position:absolute;inset:0}
+.fs-hero .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;display:block;transform:scale(1.04);animation:fsZoom 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes fsZoom{to{transform:scale(1)}}
+.fs-hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,37,20,.72),rgba(40,37,20,.25) 55%,rgba(40,37,20,.1)),linear-gradient(0deg,rgba(40,37,20,.75),transparent 55%)}
+.fs-in{position:relative;padding:0 24px 28px;display:grid;gap:34px}
+.fs-index{list-style:none;margin:0;padding:0;width:min(340px,100%)}
+.fs-index li{border-top:1px solid rgba(240,229,219,.35)}
+.fs-index li:last-child{border-bottom:1px solid rgba(240,229,219,.35)}
+.fs-index a{display:flex;justify-content:space-between;gap:16px;padding:5px 0;color:var(--sand);text-decoration:none;font:400 13px/1.4 var(--mono)}
+.fs-index a b{font-weight:400;opacity:.8}
+.fs-index a:hover{color:var(--pink)}
+.fs-lead{font:400 13px/1.45 var(--mono);max-width:520px;margin:0}
+.fs-hero h1{font:300 clamp(44px,6.6vw,104px)/.98 var(--serif);letter-spacing:-.015em;margin:0;max-width:15ch}
+.fs-hero h1 em,.fs-big em,.fs-row h3 em,.fs-cat h3 em{font-style:italic;color:var(--pink)}
+.fs-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 12px var(--mono);border-top:1px solid rgba(240,229,219,.3);padding-top:12px;opacity:.9}
+/* word reveal */
+.fs-w{display:inline-block;filter:blur(10px);opacity:.15;transform:translateY(.12em);transition:filter .9s cubic-bezier(.2,.7,.2,1),opacity .9s,transform .9s;transition-delay:calc(var(--i)*45ms)}
+.fs-on .fs-w{filter:none;opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fs-w{filter:none;opacity:1;transform:none;transition:none}.fs-hero .bg img{animation:none;transform:none}}
+/* numbered rows */
+.fs-way{display:grid;grid-template-columns:1fr 1fr;background:var(--olive);color:var(--sand)}
+.fs-way .pic{position:relative;min-height:100%}
+.fs-way .pic img{position:sticky;top:0;width:100%;height:100vh;object-fit:cover;display:block}
+.fs-way .txt{padding:120px 24px 60px}
+.fs-eyebrow{font:400 12px var(--mono);letter-spacing:.02em;margin:0 0 28px;opacity:.85}
+.fs-eyebrow::before{content:"( ";opacity:.6}.fs-eyebrow::after{content:" )";opacity:.6}
+.fs-row{display:grid;grid-template-columns:64px 1fr;gap:12px 20px;border-top:1px solid rgba(240,229,219,.25);padding:26px 0 34px}
+.fs-row>span{font:300 30px/1 var(--serif);opacity:.85}
+.fs-row h3{font:400 clamp(28px,2.7vw,40px)/1.05 var(--serif);margin:0 0 12px}
+.fs-row p{font:400 13px/1.55 var(--mono);margin:0;max-width:44ch;opacity:.88}
+.fs-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:40px}
+.fs-strip a{display:block;aspect-ratio:1;overflow:hidden;background:var(--olive-dark)}
+.fs-strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.fs-strip a:hover img{transform:scale(1.07)}
+/* collection: mono labels, hairlines */
+#collection .eyebrow,.section-head p,.sec-head>p,.tab,.chip,.occ button,.card .price,.linkish,.qty,.card .blurb{font-family:var(--mono)}
+#collection{padding-top:110px}
+.sec-head h2,.section-head h2{font-family:var(--serif);font-weight:300}
+.tab{font-size:12px;letter-spacing:.02em;text-transform:none}
+.card h3{font-family:var(--serif);font-weight:400}
+.card .blurb{font-size:12.5px;line-height:1.55}
+/* manifesto */
+.fs-manifesto{background:var(--olive-dark);color:var(--sand);padding:140px 24px;text-align:center;display:block}
+.fs-manifesto .fs-eyebrow{margin-bottom:36px}
+.fs-big{font:300 clamp(34px,4.6vw,68px)/1.08 var(--serif);max-width:24ch;margin:0 auto}
+.fs-big .dot{display:inline-block;width:.9em;height:.9em;border-radius:50%;overflow:hidden;vertical-align:-.1em;margin:0 .12em}
+.fs-big .dot img{width:100%;height:100%;object-fit:cover;display:block}
+.fs-manifesto .fs-go{display:inline-block;margin-top:44px;color:var(--sand);font:400 13px var(--mono);text-decoration:none;border-bottom:1px solid var(--pink);padding-bottom:3px}
+/* category cards on a soft photo */
+.fs-cats{position:relative;padding:120px 24px;overflow:hidden;color:var(--sand)}
+.fs-cats>.bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(26px) saturate(.9);transform:scale(1.1)}
+.fs-cats>.bg::after{content:"";position:absolute;inset:0;background:rgba(56,53,31,.45)}
+.fs-cats .fs-eyebrow{position:relative}
+.fs-cat-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fs-cat{background:var(--olive);display:flex;flex-direction:column;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.fs-cat:nth-child(2){background:var(--pink);color:var(--olive-dark)}
+.fs-cat:nth-child(2) h3 em{color:var(--olive-dark)}
+.fs-cat:nth-child(2) a{color:var(--olive-dark);border-color:var(--olive-dark)}
+.fs-cat .im{aspect-ratio:4/3;overflow:hidden}.fs-cat .im img{width:100%;height:100%;object-fit:cover;display:block}
+.fs-cat .tx{padding:20px 20px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.fs-cat h3{font:400 34px/1.02 var(--serif);margin:0}
+.fs-cat p{font:400 12.5px/1.55 var(--mono);margin:0;flex:1}
+.fs-cat a{align-self:flex-start;color:var(--sand);font:400 12px var(--mono);text-decoration:none;border-bottom:1px solid var(--pink);padding-bottom:2px}
+/* custom card + how it works */
+.custom-card h2{font-family:var(--serif);font-weight:300}
+.custom-card p{font-family:var(--mono);font-size:13px}
+.fs-how{padding:100px 24px;max-width:1200px;margin:0 auto}
+.fs-how .fs-row{border-top-color:var(--line)}
+.fs-how .fs-row h3 em{color:var(--olive)}
+.fs-how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
+/* footer */
+footer.foot{font-family:var(--mono)}
+.fs-foot-big{font:300 clamp(64px,13vw,210px)/.9 var(--serif);letter-spacing:-.02em;padding:40px 24px 10px;color:var(--sand)}
+.fs-foot-big em{color:var(--pink);font-style:italic}
+.fs-social{display:flex;gap:28px;padding:0 24px 30px;font:400 22px var(--serif)}
+.fs-social a{color:var(--sand);text-decoration:none}.fs-social a:hover{color:var(--pink)}
+@media (max-width:900px){
+  .fs-way{grid-template-columns:1fr}.fs-way .pic img{position:static;height:60vh}
+  .fs-way .txt{padding:60px 18px}
+  .fs-cat-grid,.fs-how-grid{grid-template-columns:1fr}
+  .fs-strip{grid-template-columns:repeat(2,1fr)}
+  .fs-card{display:none}
+  .mainnav{display:none}
+  .fs-in{padding:0 18px 22px;gap:24px}
+  .fs-hero h1{font-size:clamp(42px,12vw,60px)}
+  .fs-row{grid-template-columns:40px 1fr;gap:10px 14px}
+  .fs-manifesto{padding:90px 18px}.fs-cats{padding:80px 18px}.fs-how{padding:70px 18px}
+}
+
+.fs-wa{display:inline-flex;align-items:center;gap:6px;color:var(--sand);font:400 12px var(--mono);text-decoration:none;border:1px solid rgba(240,229,219,.5);padding:5px 10px;border-radius:999px}
+.fs-wa:hover{background:#25D366;border-color:#25D366;color:#fff}
+.fs-wa svg{width:14px;height:14px}
+.fs-hero .fs-wa{font-size:13px;padding:8px 14px;background:rgba(240,229,219,.12)}
+.fs-acts{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fs-btn{display:inline-block;background:var(--sand);color:var(--olive);font:500 12px var(--mono);text-decoration:none;padding:11px 18px;letter-spacing:.02em}
+.fs-btn:hover{background:var(--pink);color:var(--olive-dark)}
+.prefs{gap:14px}
+@media (max-width:900px){header.bar .fs-wa .t{display:none}}
+.btn,.button{font-family:var(--mono);font-weight:500;letter-spacing:.02em;text-transform:none}
+html[lang="hy"] .btn,html[lang="hy"] .button{font-family:var(--body)}
+
+/* v2: light hero + OTTO-style moment + preloader */
+.fs-hero.light{color:var(--olive)}
+.fs-hero.light .bg img{transform:scaleX(-1);object-position:50% 80%;animation:fsZoomL 18s ease-out both}
+@keyframes fsZoomL{from{transform:scaleX(-1) scale(1.08)}to{transform:scaleX(-1) scale(1)}}
+.fs-hero.light .bg::after{background:linear-gradient(90deg,rgba(240,229,219,.92) 0%,rgba(240,229,219,.6) 38%,rgba(240,229,219,0) 66%)!important}
+.fs-hero.light .fs-index a,.fs-hero.light .fs-lead,.fs-hero.light h1,.fs-hero.light .fs-meta{color:var(--olive)!important}
+.fs-hero.light .fs-index li{border-color:rgba(71,67,41,.25)!important}
+.fs-hero.light h1 em{color:#e0559a!important}
+.fs-hero.light .fs-btn{background:var(--olive);color:var(--sand)}
+.fs-hero.light .fs-wa{color:var(--olive);border-color:rgba(71,67,41,.45);background:rgba(255,255,255,.35)}
+.fs-hero.light .fs-wa:hover{color:#fff}
+body.fs-home header.bar:not(.solid){color:var(--olive)}
+body.fs-home header.bar:not(.solid) a,body.fs-home header.bar:not(.solid) button,body.fs-home header.bar:not(.solid) select{color:var(--olive)!important;border-color:rgba(71,67,41,.4)!important}
+body.fs-home header.bar:not(.solid) .cart-btn .lbl{color:var(--olive)!important}
+body.fs-home header.bar:not(.solid) img{filter:brightness(.32) sepia(.6) hue-rotate(20deg)}
+@media (max-width:760px){.fs-hero.light .bg::after{background:linear-gradient(0deg,rgba(240,229,219,.9) 0%,rgba(240,229,219,.55) 40%,rgba(240,229,219,0) 62%)!important}.fs-hero.light .bg img{object-position:62% 30%}}
+.fs-moment{position:relative;background:var(--sand);color:var(--olive);padding-bottom:10vh}
+.fs-moment .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fs-huge{font:500 clamp(46px,8.6vw,150px)/.92 "Cormorant Garamond",serif;text-transform:uppercase;text-align:center;letter-spacing:-.01em;margin:0}
+html[lang=hy] .fs-huge{font-size:clamp(34px,6.4vw,110px)}
+.fs-moment .c{position:absolute;font:400 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.fs-moment .tl{top:118px;left:4vw}.fs-moment .tr{top:118px;right:4vw}.fs-moment .bl{bottom:28px;left:4vw}.fs-moment .br{bottom:28px;right:4vw;text-align:right}
+.fs-moment .col{position:relative;z-index:2;width:min(22vw,300px);margin:-55vh auto 0;display:flex;flex-direction:column;gap:12vh}
+.fs-moment .col img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;box-shadow:0 30px 60px -30px rgba(40,36,20,.45)}
+@media (max-width:760px){.fs-moment .col{width:52vw}.fs-moment .bl,.fs-moment .br{display:none}}
+.fs-pre{position:fixed;inset:0;z-index:999;background:var(--olive);display:flex;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s}
+.fs-pre img{width:84px;animation:fsPulse 1.6s ease-in-out infinite}
+@keyframes fsPulse{0%,100%{opacity:.35;transform:scale(.96)}50%{opacity:1;transform:scale(1)}}
+.fs-pre.out{opacity:0;visibility:hidden}
+@media (prefers-reduced-motion:reduce){.fs-pre{display:none}}
 </style>
 </head>
 <body>
@@ -661,14 +816,17 @@ footer.foot{background:var(--olive-dark);color:var(--sand)}
       <select id="sel-lang"><option value="hy">Հայ</option><option value="en">EN</option><option value="ru">РУ</option></select>
       <label class="sr" for="sel-cur" id="cur-lbl">Currency</label>
       <select id="sel-cur"><option value="AMD">֏ AMD</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="RUB">₽ RUB</option></select>
+      <a class="fs-wa" href="https://wa.me/37433973736" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span class="t">WhatsApp</span></a>
       <button class="cart-btn" id="cart-btn"><span class="lbl" id="cart-lbl">Basket</span><span class="cart-count" id="cart-count">0</span></button>
     </div>
   </div>
 </header>
 
+<a class="fs-card" href="#collection" data-go="collection" id="fs-card"><img src="https://images.unsplash.com/photo-1712135596996-3dda241aa9bc?auto=format&fit=crop&w=480&h=340&q=85" alt=""><span id="fs-card-l">Shop</span></a>
+<div class="fs-pre" id="fs-pre" aria-hidden="true"><img src="ari-logo-2026-mark-cream.png" alt=""></div>
 <main id="app"></main>
 
-<footer class="foot"><div class="foot-in">
+<footer class="foot"><div class="fs-foot-big">Ari <em>by Karina</em></div><div class="fs-social"><a href="https://wa.me/37433973736" target="_blank" rel="noopener">(WhatsApp)</a><a href="tel:+37433973736">(Call)</a><a href="mailto:hogisyerevan@gmail.com">(Email)</a></div><div class="foot-in">
   <div class="footer-brand"><img class="mark" src="ari-mark-light.svg" alt=""><div><strong id="sig-name">ARI</strong><span id="sig-tag">floral atelier</span></div></div>
   <div class="footer-column"><p id="f-studio">Studio</p><span id="f-city">Yerevan, Armenia</span><span id="f-deliv">Free delivery across Yerevan</span></div>
   <div class="footer-column"><p id="f-contact">Contact</p><a href="tel:+37433973736">+374 33 97 37 36</a><a href="mailto:hogisyerevan@gmail.com">hogisyerevan@gmail.com</a></div>
@@ -744,7 +902,7 @@ en:{
  sendBy:"Send me the payment details by",
  summary:"Order summary",collection:"Collection",eveningLine:"Evening window",total:"Total",pickWindow:"pick a time window",paySent:"Payment details are sent to you after you order.",
  fxNote:"Prices are set in Armenian dram. Amounts in {cur} are approximate.",
- place:"Place order",ann1:"Free delivery across Yerevan",ann2:"Every bouquet is made to order",navShop:"Shop flowers",navStory:"Our story",navCustom:"Create your own",h2Eyebrow:"Flowers · Yerevan",h2Title1:"Flowers that say",h2Title2:" what words cannot.",h2Text:"Season-led bouquets, composed by hand and delivered with care. Made for gestures both grand and quiet.",h2Btn:"Explore the collection",h2Link:"Create a custom bouquet",h2Alt:"An artful arrangement of seasonal flowers",stamp:"Est. 2026",caption:"Ari · Yerevan",prLabel:"What we promise",pr1:"Delivery on the day you choose",pr2:"Handwritten card",pr3:"Seasonal flowers",colEyebrow:"The current edit",colTitle:"Flowers, in their finest form",colText:"Each bouquet is a little different, guided by the season and made from the freshest stems available that morning.",stAlt:"A florist's table covered with seasonal flowers",stEyebrow:"A note from the atelier",stTitle:"Led by nature, shaped by hand.",stText:"Ari means “come” in Armenian: an invitation to pause, gather and notice what is beautiful. Our bouquets celebrate natural movement, unexpected colour and the character of every stem.",stLink:"Shop the collection",cuEyebrow:"Made only for you",cuTitle:"Your feeling, translated into flowers.",cuText:"Choose the flowers, the colours and the container, or upload a photo you love. We will make a one-of-a-kind bouquet just for them.",cuBtn:"Start your custom bouquet",hwEyebrow:"How ordering works",svEyebrow:"Beyond the bouquet",sv1t:"Weddings",sv1p:"Personal, atmospheric flowers built around your setting and your story.",sv2t:"Private events",sv2p:"Thoughtful flowers for dinners, celebrations and gatherings.",sv3t:"Weekly flowers",sv3p:"Fresh seasonal arrangements for homes, hotels and workspaces.",svBtn:"Enquire",hw1t:"Choose",hw1p:"Pick a bouquet, a personal zodiac bouquet, or build your own.",hw2t:"Pick the day",hw2p:"Tell us when and where. Delivery across Yerevan is free.",hw3t:"We confirm",hw3p:"We confirm your order and send payment details the way you prefer.",fStudio:"Studio",fCity:"Yerevan, Armenia",fContact:"Contact",sending:"Sending your order…",sentOk:"Your order has been sent to us",sentHint:"We'll be in touch soon to confirm.",sendFail:"We couldn't send your order. Please check your internet connection and press Place order again.",payMsg:"Hello! Thank you for your order {no} at Ari floral atelier. Total: {total}.",payLinkTxt:"You can pay here: {link}",
+ place:"Place order",ann1:"Free delivery across Yerevan",ann2:"Every bouquet is made to order",navShop:"Shop flowers",navStory:"Our story",navCustom:"Create your own",h2Eyebrow:"Flowers · Yerevan",h2Title1:"Flowers that say",h2Title2:" what words cannot.",h2Text:"Season-led bouquets, composed by hand and delivered with care. Made for gestures both grand and quiet.",h2Btn:"Explore the collection",h2Link:"Create a custom bouquet",h2Alt:"An artful arrangement of seasonal flowers",stamp:"Est. 2026",caption:"Ari · Yerevan",prLabel:"What we promise",pr1:"Delivery on the day you choose",pr2:"Handwritten card",pr3:"Seasonal flowers",colEyebrow:"The current edit",colTitle:"Flowers, in their finest form",colText:"Each bouquet is a little different, guided by the season and made from the freshest stems available that morning.",stAlt:"Soft pink peonies, close up",stEyebrow:"A note from the atelier",stTitle:"Led by nature, shaped by hand.",stText:"Ari means “come” in Armenian: an invitation to pause, gather and notice what is beautiful. Our bouquets celebrate natural movement, unexpected colour and the character of every stem.",stLink:"Shop the collection",cuEyebrow:"Made only for you",cuTitle:"Your feeling, translated into flowers.",cuText:"Choose the flowers, the colours and the container, or upload a photo you love. We will make a one-of-a-kind bouquet just for them.",cuBtn:"Start your custom bouquet",hwEyebrow:"How ordering works",svEyebrow:"Beyond the bouquet",sv1t:"Weddings",sv1p:"Personal, atmospheric flowers built around your setting and your story.",sv2t:"Private events",sv2p:"Thoughtful flowers for dinners, celebrations and gatherings.",sv3t:"Weekly flowers",sv3p:"Fresh seasonal arrangements for homes, hotels and workspaces.",svBtn:"Enquire",hw1t:"Choose",hw1p:"Pick a bouquet, a personal zodiac bouquet, or build your own.",hw2t:"Pick the day",hw2p:"Tell us when and where. Delivery across Yerevan is free.",hw3t:"We confirm",hw3p:"We confirm your order and send payment details the way you prefer.",fStudio:"Studio",fCity:"Yerevan, Armenia",fContact:"Contact",sending:"Sending your order…",sentOk:"Your order has been sent to us",sentHint:"We'll be in touch soon to confirm.",sendFail:"We couldn't send your order. Please check your internet connection and press Place order again.",payMsg:"Hello! Thank you for your order {no} at Ari floral atelier. Total: {total}.",payLinkTxt:"You can pay here: {link}",
  eDate:"Choose a delivery date.",ePast:"That date isn't available. Choose a later date.",eSlot:"Choose a time window.",eAddr:"Fill in: {list}.",eName:"Add your name.",eEmail:"Add an email address so we can reach you.",ePhone:"Add your phone number.",
  thanks:"Thank you, {name}!",order:"Order",doneText:"We'll send your payment details via {how} to {to}. Your order is confirmed once payment arrives.",
  protoNote:"This is a prototype, so nothing was actually sent.",waTitle:"Last step: send the order to us on WhatsApp",waBtn:"Send order on WhatsApp",waHint:"WhatsApp opens with your order already written. Just press Send.",waPhoto:"Send the reference photo",waPhotoHint:"When your phone asks, choose WhatsApp and our chat. On a computer the photo is saved instead: attach it in the WhatsApp chat.",waNew:"New order",payBy:"Payment details via",dDeliverTo:"Deliver to",dCollect:"Collect from",shopName:"Our shop",items:"Items",backShop:"Back to the shop",
@@ -806,7 +964,7 @@ ru:{
  sendBy:"Куда отправить реквизиты для оплаты",
  summary:"Ваш заказ",collection:"Самовывоз",eveningLine:"Вечерняя доставка",total:"Итого",pickWindow:"выберите время",paySent:"Реквизиты для оплаты придут после заказа.",
  fxNote:"Цены установлены в армянских драмах. Суммы в {cur} приблизительные.",
- place:"Оформить заказ",ann1:"Бесплатная доставка по Еревану",ann2:"Каждый букет собираем под заказ",navShop:"Цветы",navStory:"О нас",navCustom:"Создать свой",h2Eyebrow:"Цветы · Ереван",h2Title1:"Цветы, которые скажут",h2Title2:" то, что не скажут слова.",h2Text:"Сезонные букеты, собранные вручную и доставленные с заботой. Для больших и тихих жестов.",h2Btn:"Смотреть коллекцию",h2Link:"Собрать свой букет",h2Alt:"Композиция из сезонных цветов",stamp:"С 2026",caption:"Ари · Ереван",prLabel:"Наши обещания",pr1:"Доставка в выбранный вами день",pr2:"Открытка от руки",pr3:"Сезонные цветы",colEyebrow:"Сейчас в ателье",colTitle:"Цветы в лучшем виде",colText:"Каждый букет немного особенный: его подсказывает сезон, а собираем мы его из самых свежих цветов этого утра.",stAlt:"Стол флориста с сезонными цветами",stEyebrow:"Слово ателье",stTitle:"Вдохновлено природой, создано руками.",stText:"«Ари» по-армянски значит «приходи»: приглашение остановиться, собраться вместе и заметить красоту. Наши букеты — это естественное движение, неожиданный цвет и характер каждого стебля.",stLink:"Перейти к цветам",cuEyebrow:"Только для вас",cuTitle:"Ваши чувства на языке цветов.",cuText:"Выберите цветы, цвета и упаковку или загрузите фото, которое вам нравится. Мы соберём неповторимый букет.",cuBtn:"Собрать свой букет",hwEyebrow:"Как сделать заказ",svEyebrow:"Больше, чем букет",sv1t:"Свадьбы",sv1p:"Личные, атмосферные цветы, созданные под ваше место и вашу историю.",sv2t:"Частные мероприятия",sv2p:"Продуманные цветы для ужинов, праздников и встреч.",sv3t:"Цветы каждую неделю",sv3p:"Свежие сезонные композиции для домов, отелей и офисов.",svBtn:"Написать нам",hw1t:"Выберите",hw1p:"Готовый букет, именной букет по знаку зодиака или свой собственный.",hw2t:"Выберите день",hw2p:"Укажите, когда и куда. Доставка по Еревану бесплатная.",hw3t:"Мы подтвердим",hw3p:"Мы подтвердим заказ и пришлём реквизиты для оплаты удобным вам способом.",fStudio:"Ателье",fCity:"Ереван, Армения",fContact:"Контакты",sending:"Отправляем заказ…",sentOk:"Ваш заказ отправлен нам",sentHint:"Мы скоро свяжемся с вами для подтверждения.",sendFail:"Не удалось отправить заказ. Проверьте подключение к интернету и нажмите «Оформить заказ» ещё раз.",payMsg:"Здравствуйте! Спасибо за заказ {no} в цветочном ателье Ари. Сумма: {total}.",payLinkTxt:"Оплатить можно здесь: {link}",
+ place:"Оформить заказ",ann1:"Бесплатная доставка по Еревану",ann2:"Каждый букет собираем под заказ",navShop:"Цветы",navStory:"О нас",navCustom:"Создать свой",h2Eyebrow:"Цветы · Ереван",h2Title1:"Цветы, которые скажут",h2Title2:" то, что не скажут слова.",h2Text:"Сезонные букеты, собранные вручную и доставленные с заботой. Для больших и тихих жестов.",h2Btn:"Смотреть коллекцию",h2Link:"Собрать свой букет",h2Alt:"Композиция из сезонных цветов",stamp:"С 2026",caption:"Ари · Ереван",prLabel:"Наши обещания",pr1:"Доставка в выбранный вами день",pr2:"Открытка от руки",pr3:"Сезонные цветы",colEyebrow:"Сейчас в ателье",colTitle:"Цветы в лучшем виде",colText:"Каждый букет немного особенный: его подсказывает сезон, а собираем мы его из самых свежих цветов этого утра.",stAlt:"Нежно-розовые пионы крупным планом",stEyebrow:"Слово ателье",stTitle:"Вдохновлено природой, создано руками.",stText:"«Ари» по-армянски значит «приходи»: приглашение остановиться, собраться вместе и заметить красоту. Наши букеты — это естественное движение, неожиданный цвет и характер каждого стебля.",stLink:"Перейти к цветам",cuEyebrow:"Только для вас",cuTitle:"Ваши чувства на языке цветов.",cuText:"Выберите цветы, цвета и упаковку или загрузите фото, которое вам нравится. Мы соберём неповторимый букет.",cuBtn:"Собрать свой букет",hwEyebrow:"Как сделать заказ",svEyebrow:"Больше, чем букет",sv1t:"Свадьбы",sv1p:"Личные, атмосферные цветы, созданные под ваше место и вашу историю.",sv2t:"Частные мероприятия",sv2p:"Продуманные цветы для ужинов, праздников и встреч.",sv3t:"Цветы каждую неделю",sv3p:"Свежие сезонные композиции для домов, отелей и офисов.",svBtn:"Написать нам",hw1t:"Выберите",hw1p:"Готовый букет, именной букет по знаку зодиака или свой собственный.",hw2t:"Выберите день",hw2p:"Укажите, когда и куда. Доставка по Еревану бесплатная.",hw3t:"Мы подтвердим",hw3p:"Мы подтвердим заказ и пришлём реквизиты для оплаты удобным вам способом.",fStudio:"Ателье",fCity:"Ереван, Армения",fContact:"Контакты",sending:"Отправляем заказ…",sentOk:"Ваш заказ отправлен нам",sentHint:"Мы скоро свяжемся с вами для подтверждения.",sendFail:"Не удалось отправить заказ. Проверьте подключение к интернету и нажмите «Оформить заказ» ещё раз.",payMsg:"Здравствуйте! Спасибо за заказ {no} в цветочном ателье Ари. Сумма: {total}.",payLinkTxt:"Оплатить можно здесь: {link}",
  eDate:"Выберите дату доставки.",ePast:"Эта дата недоступна. Выберите более позднюю.",eSlot:"Выберите время доставки.",eAddr:"Заполните: {list}.",eName:"Укажите ваше имя.",eEmail:"Укажите email, чтобы мы могли связаться с вами.",ePhone:"Укажите номер телефона.",
  thanks:"Спасибо, {name}!",order:"Заказ",doneText:"Мы отправим реквизиты для оплаты через {how} на {to}. Заказ подтверждается после оплаты.",
  protoNote:"Это прототип, поэтому ничего не отправлено.",waTitle:"Последний шаг: отправьте заказ нам в WhatsApp",waBtn:"Отправить заказ в WhatsApp",waHint:"WhatsApp откроется с готовым текстом заказа. Просто нажмите «Отправить».",waPhoto:"Отправить фото-образец",waPhotoHint:"Когда телефон спросит, выберите WhatsApp и наш чат. На компьютере фото сохранится: прикрепите его в чате WhatsApp.",waNew:"Новый заказ",payBy:"Реквизиты для оплаты через",dDeliverTo:"Адрес доставки",dCollect:"Самовывоз",shopName:"Наш магазин",items:"Товары",backShop:"Вернуться в магазин",
@@ -868,7 +1026,7 @@ hy:{
  sendBy:"Ուր ուղարկել վճարման տվյալները",
  summary:"Պատվերի ամփոփում",collection:"Վերցնել խանութից",eveningLine:"Երեկոյան առաքում",total:"Ընդամենը",pickWindow:"ընտրեք ժամը",paySent:"Վճարման տվյալները կստանաք պատվերից հետո։",
  fxNote:"Գները սահմանված են ՀՀ դրամով։ {cur}-ով գումարները մոտավոր են։",
- place:"Պատվիրել",ann1:"Անվճար առաքում Երևանում",ann2:"Յուրաքանչյուր ծաղկեփունջ պատրաստվում է պատվերով",navShop:"Ծաղիկներ",navStory:"Մեր մասին",navCustom:"Ստեղծել ձերը",h2Eyebrow:"Ծաղիկներ · Երևան",h2Title1:"Ծաղիկներ, որոնք կասեն",h2Title2:" այն, ինչ բառերը չեն կարող։",h2Text:"Սեզոնային ծաղկեփնջեր՝ պատրաստված ձեռքով և առաքված հոգատարությամբ։ Մեծ ու փոքր բոլոր առիթների համար։",h2Btn:"Դիտել հավաքածուն",h2Link:"Ստեղծել ձեր ծաղկեփունջը",h2Alt:"Սեզոնային ծաղիկների կոմպոզիցիա",stamp:"2026-ից",caption:"Արի · Երևան",prLabel:"Մեր խոստումները",pr1:"Առաքում ձեր ընտրած օրը",pr2:"Ձեռագիր բացիկ",pr3:"Սեզոնային ծաղիկներ",colEyebrow:"Այժմ ատելիեում",colTitle:"Ծաղիկներ՝ իրենց լավագույն տեսքով",colText:"Յուրաքանչյուր ծաղկեփունջ մի փոքր յուրահատուկ է՝ ըստ սեզոնի և պատրաստված այդ առավոտվա ամենաթարմ ծաղիկներից։",stAlt:"Ծաղկավաճառի սեղան՝ սեզոնային ծաղիկներով",stEyebrow:"Ատելիեից",stTitle:"Բնության ոգեշնչմամբ, ձեռքով ստեղծված։",stText:"«Արի»-ն հրավեր է՝ կանգ առնել, հավաքվել և նկատել գեղեցիկը։ Մեր ծաղկեփնջերը տոնում են բնական շարժումը, անսպասելի գույները և յուրաքանչյուր ցողունի բնավորությունը։",stLink:"Դիտել ծաղիկները",cuEyebrow:"Միայն ձեզ համար",cuTitle:"Ձեր զգացմունքը՝ ծաղիկների լեզվով։",cuText:"Ընտրեք ծաղիկները, գույներն ու տարան կամ վերբեռնեք ձեր սիրած լուսանկարը։ Մենք կպատրաստենք եզակի ծաղկեփունջ։",cuBtn:"Սկսել ձեր ծաղկեփունջը",hwEyebrow:"Ինչպես պատվիրել",svEyebrow:"Ավելին, քան ծաղկեփունջը",sv1t:"Հարսանիքներ",sv1p:"Անհատական, մթնոլորտային ծաղիկներ՝ ձեր վայրի և ձեր պատմության համար։",sv2t:"Մասնավոր միջոցառումներ",sv2p:"Մտածված ծաղիկներ ընթրիքների, տոնակատարությունների և հավաքույթների համար։",sv3t:"Շաբաթական ծաղիկներ",sv3p:"Թարմ սեզոնային կոմպոզիցիաներ տների, հյուրանոցների և գրասենյակների համար։",svBtn:"Գրել մեզ",hw1t:"Ընտրեք",hw1p:"Պատրաստի ծաղկեփունջ, կենդանակերպով անվանական ծաղկեփունջ կամ ձեր սեփականը։",hw2t:"Ընտրեք օրը",hw2p:"Նշեք՝ երբ և ուր։ Առաքումը Երևանում անվճար է։",hw3t:"Մենք կհաստատենք",hw3p:"Մենք կհաստատենք պատվերը և կուղարկենք վճարման տվյալները ձեզ հարմար եղանակով։",fStudio:"Ատելիե",fCity:"Երևան, Հայաստան",fContact:"Կապ",sending:"Պատվերն ուղարկվում է…",sentOk:"Ձեր պատվերն ուղարկվել է մեզ",sentHint:"Շուտով կկապվենք Ձեզ հետ՝ հաստատելու համար։",sendFail:"Չհաջողվեց ուղարկել պատվերը։ Ստուգեք ինտերնետ կապը և կրկին սեղմեք «Պատվիրել»։",payMsg:"Բարև Ձեզ։ Շնորհակալություն Արի ծաղիկների ատելիեում {no} պատվերի համար։ Գումարը՝ {total}։",payLinkTxt:"Կարող եք վճարել այստեղ՝ {link}",
+ place:"Պատվիրել",ann1:"Անվճար առաքում Երևանում",ann2:"Յուրաքանչյուր ծաղկեփունջ պատրաստվում է պատվերով",navShop:"Ծաղիկներ",navStory:"Մեր մասին",navCustom:"Ստեղծել ձերը",h2Eyebrow:"Ծաղիկներ · Երևան",h2Title1:"Ծաղիկներ, որոնք կասեն",h2Title2:" այն, ինչ բառերը չեն կարող։",h2Text:"Սեզոնային ծաղկեփնջեր՝ պատրաստված ձեռքով և առաքված հոգատարությամբ։ Մեծ ու փոքր բոլոր առիթների համար։",h2Btn:"Դիտել հավաքածուն",h2Link:"Ստեղծել ձեր ծաղկեփունջը",h2Alt:"Սեզոնային ծաղիկների կոմպոզիցիա",stamp:"2026-ից",caption:"Արի · Երևան",prLabel:"Մեր խոստումները",pr1:"Առաքում ձեր ընտրած օրը",pr2:"Ձեռագիր բացիկ",pr3:"Սեզոնային ծաղիկներ",colEyebrow:"Այժմ ատելիեում",colTitle:"Ծաղիկներ՝ իրենց լավագույն տեսքով",colText:"Յուրաքանչյուր ծաղկեփունջ մի փոքր յուրահատուկ է՝ ըստ սեզոնի և պատրաստված այդ առավոտվա ամենաթարմ ծաղիկներից։",stAlt:"Վարդագույն քաջվարդներ՝ մոտիկից",stEyebrow:"Ատելիեից",stTitle:"Բնության ոգեշնչմամբ, ձեռքով ստեղծված։",stText:"«Արի»-ն հրավեր է՝ կանգ առնել, հավաքվել և նկատել գեղեցիկը։ Մեր ծաղկեփնջերը տոնում են բնական շարժումը, անսպասելի գույները և յուրաքանչյուր ցողունի բնավորությունը։",stLink:"Դիտել ծաղիկները",cuEyebrow:"Միայն ձեզ համար",cuTitle:"Ձեր զգացմունքը՝ ծաղիկների լեզվով։",cuText:"Ընտրեք ծաղիկները, գույներն ու տարան կամ վերբեռնեք ձեր սիրած լուսանկարը։ Մենք կպատրաստենք եզակի ծաղկեփունջ։",cuBtn:"Սկսել ձեր ծաղկեփունջը",hwEyebrow:"Ինչպես պատվիրել",svEyebrow:"Ավելին, քան ծաղկեփունջը",sv1t:"Հարսանիքներ",sv1p:"Անհատական, մթնոլորտային ծաղիկներ՝ ձեր վայրի և ձեր պատմության համար։",sv2t:"Մասնավոր միջոցառումներ",sv2p:"Մտածված ծաղիկներ ընթրիքների, տոնակատարությունների և հավաքույթների համար։",sv3t:"Շաբաթական ծաղիկներ",sv3p:"Թարմ սեզոնային կոմպոզիցիաներ տների, հյուրանոցների և գրասենյակների համար։",svBtn:"Գրել մեզ",hw1t:"Ընտրեք",hw1p:"Պատրաստի ծաղկեփունջ, կենդանակերպով անվանական ծաղկեփունջ կամ ձեր սեփականը։",hw2t:"Ընտրեք օրը",hw2p:"Նշեք՝ երբ և ուր։ Առաքումը Երևանում անվճար է։",hw3t:"Մենք կհաստատենք",hw3p:"Մենք կհաստատենք պատվերը և կուղարկենք վճարման տվյալները ձեզ հարմար եղանակով։",fStudio:"Ատելիե",fCity:"Երևան, Հայաստան",fContact:"Կապ",sending:"Պատվերն ուղարկվում է…",sentOk:"Ձեր պատվերն ուղարկվել է մեզ",sentHint:"Շուտով կկապվենք Ձեզ հետ՝ հաստատելու համար։",sendFail:"Չհաջողվեց ուղարկել պատվերը։ Ստուգեք ինտերնետ կապը և կրկին սեղմեք «Պատվիրել»։",payMsg:"Բարև Ձեզ։ Շնորհակալություն Արի ծաղիկների ատելիեում {no} պատվերի համար։ Գումարը՝ {total}։",payLinkTxt:"Կարող եք վճարել այստեղ՝ {link}",
  eDate:"Ընտրեք առաքման օրը։",ePast:"Այդ օրը հասանելի չէ։ Ընտրեք ավելի ուշ օր։",eSlot:"Ընտրեք առաքման ժամը։",eAddr:"Լրացրեք՝ {list}։",eName:"Նշեք ձեր անունը։",eEmail:"Նշեք էլ. փոստը, որ կարողանանք կապվել ձեզ հետ։",ePhone:"Նշեք ձեր հեռախոսահամարը։",
  thanks:"Շնորհակալություն, {name}։",order:"Պատվեր",doneText:"Վճարման տվյալները կուղարկենք {to} ({how})։ Պատվերը հաստատվում է վճարումը ստանալուց հետո։",
  protoNote:"Սա նախատիպ է, ուստի ոչինչ չի ուղարկվել։",waTitle:"Վերջին քայլը՝ ուղարկեք պատվերը մեզ WhatsApp-ով",waBtn:"Ուղարկել պատվերը WhatsApp-ով",waHint:"WhatsApp-ը կբացվի պատվերի պատրաստի տեքստով։ Պարզապես սեղմեք «Ուղարկել»։",waPhoto:"Ուղարկել նմուշի լուսանկարը",waPhotoHint:"Երբ հեռախոսը հարցնի, ընտրեք WhatsApp-ը և մեր զրույցը։ Համակարգչում լուսանկարը կպահպանվի․ կցեք այն WhatsApp-ի զրույցում։",waNew:"Նոր պատվեր",payBy:"Վճարման տվյալները՝",dDeliverTo:"Առաքման հասցե",dCollect:"Վերցնել",shopName:"Մեր խանութը",items:"Ապրանքներ",backShop:"Վերադառնալ խանութ",
@@ -946,7 +1104,7 @@ const pName=p=>p.fid?fName(p.fid):PT[p.id][LANG][0];
 const pDesc=p=>p.fid?FT[p.fid][LANG][1]:PT[p.id][LANG][1];
 [...BOUQUETS,...ARRANGEMENTS].forEach(p=>probePhoto(p.id,p.id));
 /* bouquet photos from the Figma design (used when no own photo b-xxx.jpg is uploaded) */
-const FIG_PIC={"b-romance":"https://images.unsplash.com/photo-1675821918745-2b153e1ab2dd?auto=format&fit=crop&w=900&q=85","b-peony":"https://images.unsplash.com/photo-1575178094668-132dc931ad35?auto=format&fit=crop&w=900&q=85","b-forever":"https://images.unsplash.com/photo-1686968277547-3db58cd84c5a?auto=format&fit=crop&w=900&q=85","b-sunny":"https://images.unsplash.com/photo-1601884928885-92a922f7962f?auto=format&fit=crop&w=900&q=85","b-tulip":"https://images.unsplash.com/photo-1559407848-bc459cb7dbba?auto=format&fit=crop&w=900&q=85","b-lilac":"https://images.unsplash.com/photo-1641366638032-557d4a999d80?auto=format&fit=crop&w=900&q=85","b-white":"https://images.unsplash.com/photo-1779729646101-a0855fef934f?auto=format&fit=crop&w=900&q=85","a-box":"https://images.unsplash.com/photo-1556269975-7cc2cbc82480?auto=format&fit=crop&w=900&q=85","a-table":"https://images.unsplash.com/photo-1623429618173-cf8f64a9ed95?auto=format&fit=crop&w=900&q=85","a-basket":"https://images.unsplash.com/photo-1602948769092-b10a2d08320f?auto=format&fit=crop&w=900&q=85","a-vase":"https://images.unsplash.com/photo-1782884239672-ece5cc51e528?auto=format&fit=crop&w=900&q=85"};
+const FIG_PIC={"b-romance":"https://images.unsplash.com/photo-1675821918745-2b153e1ab2dd?auto=format&fit=crop&w=1600&q=85","b-peony":"https://images.unsplash.com/photo-1575178094668-132dc931ad35?auto=format&fit=crop&w=1600&q=85","b-forever":"https://images.unsplash.com/photo-1548094967-e25a127d1f6d?auto=format&fit=crop&w=1600&q=85","b-sunny":"https://images.unsplash.com/photo-1601884928885-92a922f7962f?auto=format&fit=crop&w=1600&q=85","b-tulip":"https://images.unsplash.com/photo-1559407848-bc459cb7dbba?auto=format&fit=crop&w=1600&q=85","b-lilac":"https://images.unsplash.com/photo-1589296986498-28cd9406425d?auto=format&fit=crop&w=1600&q=85","b-white":"https://images.unsplash.com/photo-1631407056951-11215617b7f1?auto=format&fit=crop&w=1600&q=85","a-box":"https://images.unsplash.com/photo-1556269975-7cc2cbc82480?auto=format&fit=crop&w=1600&q=85","a-table":"https://images.unsplash.com/photo-1623429618173-cf8f64a9ed95?auto=format&fit=crop&w=1600&q=85","a-basket":"https://images.unsplash.com/photo-1602948769092-b10a2d08320f?auto=format&fit=crop&w=1600&q=85","a-vase":"https://images.unsplash.com/photo-1782884239672-ece5cc51e528?auto=format&fit=crop&w=1600&q=85"};
 
 /* ---------- builder config (AMD) ---------- */
 const VESSELS=[{id:"wrap",price:500},{id:"vase",price:5000},{id:"box",price:4000},{id:"basket",price:3500},{id:"bowl",price:4500},{id:"other",price:3500}].map(v=>({...v,price:(ST.containers||{})[v.id]??v.price}));
@@ -1179,21 +1337,84 @@ const orn=dark=>`<img class="lg" src="ari-logo-2026-full-cream.png" alt="ARI by 
   updateBadge();
 }
 
+
+/* ---------- editorial format: extra text, reveal, header state ---------- */
+const FX={
+en:{waOrder:"Order on WhatsApp",waAsk:"Questions? Write to us on WhatsApp",wayEy:"The Ari way",stripEy:"From the collection",
+w1t:"Composed <em>by hand</em>",w1p:"Every bouquet is built stem by stem on the morning it leaves the studio. Never pre-made, never repeated.",
+w2t:"Seasonal, <em>never ordinary</em>",w2p:"We follow what the season brings to Yerevan, so each composition carries the freshest stems of the week.",
+w3t:"A card in <em>your words</em>",w3p:"Tell us what you want to say. We write it by hand and tuck it in with the flowers.",
+w4t:"On <em>the day</em> you choose",w4p:"Any date and time, even today. We confirm personally and deliver across Yerevan for free.",
+big1:"Made by hand",big2:"to hold",big3:"a feeling",mani:"Ari means <em>come</em> in Armenian {i1} an invitation to pause, gather and notice what is <em>beautiful</em> {i2} in an ordinary day",shop:"Shop"},
+ru:{waOrder:"Заказать в WhatsApp",waAsk:"Вопросы? Напишите нам в WhatsApp",wayEy:"Подход Ari",stripEy:"Из коллекции",
+w1t:"Собран <em>вручную</em>",w1p:"Каждый букет собирается по стеблю утром в день доставки. Без заготовок и повторов.",
+w2t:"Сезонно, <em>не банально</em>",w2p:"Мы следуем за сезоном, поэтому в каждой композиции самые свежие цветы недели.",
+w3t:"Открытка <em>вашими словами</em>",w3p:"Расскажите, что хотите сказать. Мы напишем это от руки и вложим в букет.",
+w4t:"<em>В тот день</em>, который выберете",w4p:"Любая дата и время, даже сегодня. Мы лично подтвердим заказ и бесплатно доставим по Еревану.",
+big1:"Собрано вручную,",big2:"чтобы хранить",big3:"чувство",mani:"«Ари» по-армянски значит <em>приходи</em> {i1} приглашение остановиться, собраться вместе и заметить <em>красоту</em> {i2} в обычном дне",shop:"Каталог"},
+hy:{waOrder:"Պատվիրել WhatsApp-ով",waAsk:"Հարցե՞ր ունեք։ Գրեք մեզ WhatsApp-ով",wayEy:"Ari-ի մոտեցումը",stripEy:"Հավաքածուից",
+w1t:"Ստեղծված <em>ձեռքով</em>",w1p:"Յուրաքանչյուր ծաղկեփունջ հավաքվում է ցողուն առ ցողուն՝ առաքման օրվա առավոտյան։ Առանց պատրաստի տարբերակների և կրկնությունների։",
+w2t:"Սեզոնային, <em>ոչ սովորական</em>",w2p:"Մենք հետևում ենք սեզոնին, որպեսզի յուրաքանչյուր կոմպոզիցիայում լինեն շաբաթվա ամենաթարմ ծաղիկները։",
+w3t:"Բացիկ՝ <em>ձեր խոսքերով</em>",w3p:"Ասեք, թե ինչ եք ուզում ասել։ Մենք այն կգրենք ձեռքով և կդնենք ծաղիկների մեջ։",
+w4t:"<em>Ձեր ընտրած</em> օրը",w4p:"Ցանկացած օր և ժամ, նույնիսկ այսօր։ Մենք անձամբ կհաստատենք և անվճար կառաքենք Երևանում։",
+big1:"Ձեռքով ստեղծված՝",big2:"պահելու",big3:"զգացմունքը",mani:"«Արի» նշանակում է <em>եկ</em> {i1} հրավեր՝ կանգ առնել, հավաքվել և նկատել <em>գեղեցիկը</em> {i2} սովորական օրվա մեջ",shop:"Խանութ"}};
+function fx(k){return (FX[LANG]&&FX[LANG][k])||FX.en[k]||k;}
+function emLast(s){const w=String(s).trim().split(" ");if(w.length<2)return `<em>${s}</em>`;const l=w.pop();return `${w.join(" ")} <em>${l}</em>`;}
+function fsReveal(){
+  document.body.classList.toggle("fs-home",S.view==="shop");
+  const cl=document.getElementById("fs-card-l");if(cl)cl.textContent=fx("shop");
+  document.querySelectorAll(".fs-reveal").forEach(el=>{
+    let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{
+      if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return;}const sp=document.createElement("span");sp.className="fs-w";sp.style.setProperty("--i",i++);sp.textContent=p;f.appendChild(sp);});c.replaceWith(f);}
+      else if(c.nodeType===1&&!c.classList.contains("dot"))walk(c);
+      else if(c.nodeType===1){c.classList.add("fs-w");c.style.setProperty("--i",i++);}
+    });};walk(el);
+    if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("fs-on");io.unobserve(e.target);}}),{threshold:.25});io.observe(el);}else el.classList.add("fs-on");
+  });
+  fsScroll();
+}
+function fsScroll(){const h=document.querySelector("header.bar");if(h)h.classList.toggle("solid",scrollY>window.innerHeight*0.6);
+  const c=document.getElementById("fs-card"),col=document.getElementById("collection");if(c&&col)c.classList.toggle("gone",col.getBoundingClientRect().top<window.innerHeight*0.5&&col.getBoundingClientRect().bottom>0||scrollY>col.offsetTop+col.offsetHeight);}
+addEventListener("scroll",fsScroll,{passive:true});
+(function(){var p=document.getElementById("fs-pre");if(!p)return;try{if(sessionStorage.getItem("fs-pre")){p.remove();return}sessionStorage.setItem("fs-pre","1")}catch(e){}
+var done=false;function hide(){if(done)return;done=true;p.classList.add("out");setTimeout(function(){p.remove()},900)}
+if(document.readyState==="complete")setTimeout(hide,500);else addEventListener("load",function(){setTimeout(hide,500)});setTimeout(hide,2200)})();
+document.addEventListener("click",e=>{const a=e.target.closest("[data-fstab]");if(!a)return;e.preventDefault();S.tab=a.dataset.fstab;if(S.tab!=="personal")S.occ="all";renderShop();requestAnimationFrame(()=>{const el=document.getElementById("collection");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});});});
 /* ---------- shop ---------- */
 const TABS=[{id:"single",list:SINGLES},{id:"bouquet",list:BOUQUETS},{id:"arrangement",list:ARRANGEMENTS},{id:"personal",list:null},{id:"custom",list:null}];
 function renderShop(){
   const tab=TABS.find(x=>x.id===S.tab);
+  const W=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>`;
   app.innerHTML=`
-  <section class="hero2">
-    <div class="hero-copy">
-      <p class="eyebrow">${t("h2Eyebrow")}</p>
-      <h1>${t("h2Title1")}<em>${t("h2Title2")}</em></h1>
-      <p class="hero-desc">${t("h2Text")}</p>
-      <div class="hero-actions"><a class="button primary" href="#collection" data-go="collection">${t("h2Btn")}<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round"/></svg></a><a class="text-link" href="#collection" data-go="custom">${t("h2Link")}</a></div>
+  <section class="fs-hero light">
+    <div class="bg"><img src="https://images.unsplash.com/photo-1712135596636-66e8da469cbe?auto=format&fit=crop&w=2000&q=85" srcset="https://images.unsplash.com/photo-1712135596636-66e8da469cbe?auto=format&fit=crop&w=1000&q=85 1000w, https://images.unsplash.com/photo-1712135596636-66e8da469cbe?auto=format&fit=crop&w=2000&q=85 2000w, https://images.unsplash.com/photo-1712135596636-66e8da469cbe?auto=format&fit=crop&w=2800&q=85 2800w" sizes="100vw" fetchpriority="high" alt="${esc(t("h2Alt"))}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='ari-hero.jpg'"></div>
+    <div class="fs-in">
+      <ul class="fs-index">
+        <li><a href="#collection" data-fstab="bouquet"><b>(01)</b>${t("tab_bouquet")}</a></li>
+        <li><a href="#collection" data-fstab="single"><b>(02)</b>${t("tab_single")}</a></li>
+        <li><a href="#collection" data-fstab="arrangement"><b>(03)</b>${t("tab_arrangement")}</a></li>
+        <li><a href="#collection" data-fstab="personal"><b>(04)</b>${t("tab_personal")}</a></li>
+        <li><a href="#collection" data-go="custom"><b>(05)</b>${t("tab_custom")}</a></li>
+      </ul>
+      <p class="fs-lead">${t("h2Text")}</p>
+      <h1 class="fs-reveal">${t("h2Title1")}<em>${t("h2Title2")}</em></h1>
+      <div class="fs-acts"><a class="fs-btn" href="#collection" data-go="collection">${t("h2Btn")}</a><a class="fs-wa" href="https://wa.me/37433973736" target="_blank" rel="noopener">${W}${fx("waOrder")}</a></div>
+      <div class="fs-meta"><span>${t("ann1")}</span><span>Ari · Yerevan · Est. 2026</span><span>${t("ann2")}</span></div>
     </div>
-    <div class="hero-visual"><img src="ari-hero.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1457089328109-e5d9bd499191?auto=format&fit=crop&w=1400&q=85'" alt="${esc(t("h2Alt"))}"><div class="hero-stamp" aria-hidden="true"><img class="stw" src="ari-logo-2026-mark-cream.png" alt=""><span>Est. 2026</span></div><p class="image-caption">${t("caption")}</p></div>
   </section>
-  <section class="promise" aria-label="${esc(t("prLabel"))}"><p><span>01</span>${t("pr1")}</p><p><span>02</span>${t("pr2")}</p><p><span>03</span>${t("pr3")}</p></section>
+  <section class="fs-moment" aria-label="Ari">
+    <div class="stick"><h2 class="fs-huge">${fx("big1")}<br>${fx("big2")}<br>${fx("big3")}</h2>
+      <span class="c tl">Yerevan</span><span class="c tr">Est. 2026</span><span class="c bl">${t("ann1")}</span><span class="c br">${t("ann2")}</span></div>
+    <div class="col"><a href="#collection" data-fstab="bouquet"><img src="https://images.unsplash.com/photo-1712135596996-3dda241aa9bc?auto=format&fit=crop&w=640&h=800&q=85" alt="" loading="lazy"></a><a href="#collection" data-fstab="bouquet"><img src="https://images.unsplash.com/photo-1583780544671-000a728c2789?auto=format&fit=crop&w=640&h=800&q=85" alt="" loading="lazy"></a><a href="#collection" data-fstab="bouquet"><img src="https://images.unsplash.com/photo-1712135595196-ea127719acac?auto=format&fit=crop&w=640&h=800&q=85" alt="" loading="lazy"></a><a href="#collection" data-fstab="bouquet"><img src="https://images.unsplash.com/photo-1676802343445-be41f7801e31?auto=format&fit=crop&w=640&h=800&q=85" alt="" loading="lazy"></a><a href="#collection" data-fstab="bouquet"><img src="https://images.unsplash.com/photo-1712135596908-2d990f87ad43?auto=format&fit=crop&w=640&h=800&q=85" alt="" loading="lazy"></a></div>
+  </section>
+  <section class="fs-way">
+    <div class="pic"><img src="https://images.unsplash.com/photo-1519915149845-399e7e57e3c9?auto=format&fit=crop&w=1400&q=85" alt="" loading="lazy"></div>
+    <div class="txt"><p class="fs-eyebrow">${fx("wayEy")}</p>
+      ${[1,2,3,4].map(n=>`<div class="fs-row"><span>0${n}</span><div><h3>${fx("w"+n+"t")}</h3><p>${fx("w"+n+"p")}</p></div></div>`).join("")}
+      <p class="fs-eyebrow" style="margin-top:40px">${fx("stripEy")}</p>
+      <div class="fs-strip">${["photo-1712135596173-2bb522bcfd88","photo-1619717499772-294041743ae5","photo-1679848059232-e9396453f299","photo-1617822743974-2a61f040b205"].map(id=>`<a href="#collection" data-fstab="bouquet"><img src="https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&h=600&q=85" alt="" loading="lazy"></a>`).join("")}</div>
+    </div>
+  </section>
   <section class="sec" id="collection">
     <div class="sec-head"><div><p class="eyebrow">${t("colEyebrow")}</p><h2>${t("colTitle")}</h2></div><p>${t("colText")}</p></div>
     <div class="tabs" role="tablist">
@@ -1202,21 +1423,17 @@ function renderShop(){
     <div class="section-head"><h2>${tab.id==="custom"?t("title_custom"):t("tab_"+tab.id)}</h2><p>${t("sub_"+tab.id)}</p></div>
     <div id="tab-body"></div>
   </section>
-  <section class="story" id="story">
-    <div class="story-image"><img src="https://images.unsplash.com/photo-1531120364508-a6b656c3e78d?auto=format&fit=crop&w=1200&q=85" alt="${esc(t("stAlt"))}" loading="lazy"></div>
-    <div class="story-copy"><img class="mark mark2" src="ari-logo-2026-mark-cream.png" alt=""><p class="eyebrow">${t("stEyebrow")}</p><h2>${t("stTitle")}</h2><p>${t("stText")}</p>
-      <a class="text-link dark" href="#collection" data-go="collection">${t("stLink")}<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round"/></svg></a></div>
-  </section>
+  <section class="fs-manifesto" id="story"><p class="fs-eyebrow">${t("stEyebrow")}</p>
+    <p class="fs-big fs-reveal">${fx("mani").replace("{i1}",'<span class="dot"><img src="https://images.unsplash.com/photo-1712135595196-ea127719acac?auto=format&fit=crop&w=200&q=85&h=200" alt=""></span>').replace("{i2}",'<span class="dot"><img src="https://images.unsplash.com/photo-1676802343445-be41f7801e31?auto=format&fit=crop&w=200&q=85&h=200" alt=""></span>')}</p>
+    <a class="fs-go" href="#collection" data-go="collection">${t("stLink")} →</a></section>
+  <section class="fs-cats"><div class="bg" style="background-image:url(https://images.unsplash.com/photo-1712135595180-f3902e325574?auto=format&fit=crop&w=1200&q=85)"></div><p class="fs-eyebrow">${t("svEyebrow")}</p>
+    <div class="fs-cat-grid">${[["sv1","photo-1583780544671-000a728c2789"],["sv2","photo-1594638772670-005f0b5de7a3"],["sv3","photo-1712135596908-2d990f87ad43"]].map(([k,id])=>`<article class="fs-cat"><div class="im"><img src="https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&h=680&q=85" alt="" loading="lazy"></div><div class="tx"><h3>${emLast(t(k+"t"))}</h3><p>${t(k+"p")}</p><a href="mailto:hogisyerevan@gmail.com">${t("svBtn")} →</a></div></article>`).join("")}</div></section>
   <section class="sec"><div class="custom-card"><p class="eyebrow">${t("cuEyebrow")}</p><h2>${t("cuTitle")}</h2><p>${t("cuText")}</p>
     <a class="button light" href="#collection" data-go="custom">${t("cuBtn")}<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round"/></svg></a></div></section>
-  <section class="sec how"><p class="eyebrow">${t("hwEyebrow")}</p><div class="service-grid">
-    <article><span>01</span><h3>${t("hw1t")}</h3><p>${t("hw1p")}</p></article>
-    <article><span>02</span><h3>${t("hw2t")}</h3><p>${t("hw2p")}</p></article>
-    <article><span>03</span><h3>${t("hw3t")}</h3><p>${t("hw3p")}</p></article></div></section>
-  <section class="sec services"><p class="eyebrow">${t("svEyebrow")}</p><div class="service-grid">
-    <article><span>01</span><h3>${t("sv1t")}</h3><p>${t("sv1p")}</p><a class="text-link sv-link" href="mailto:hogisyerevan@gmail.com">${t("svBtn")}</a></article>
-    <article><span>02</span><h3>${t("sv2t")}</h3><p>${t("sv2p")}</p><a class="text-link sv-link" href="mailto:hogisyerevan@gmail.com">${t("svBtn")}</a></article>
-    <article><span>03</span><h3>${t("sv3t")}</h3><p>${t("sv3p")}</p><a class="text-link sv-link" href="mailto:hogisyerevan@gmail.com">${t("svBtn")}</a></article></div></section>`;
+  <section class="fs-how"><p class="fs-eyebrow">${t("hwEyebrow")}</p><div class="fs-how-grid">
+    ${[1,2,3].map(n=>`<div class="fs-row"><span>0${n}</span><div><h3>${t("hw"+n+"t")}</h3><p>${t("hw"+n+"p")}</p></div></div>`).join("")}</div>
+    <div class="fs-acts" style="margin-top:28px"><a class="fs-wa" style="color:var(--olive);border-color:var(--line)" href="https://wa.me/37433973736" target="_blank" rel="noopener">${W}${fx("waAsk")}</a></div></section>`;
+  fsReveal();
   const body=$("#tab-body");
   if(tab.id==="custom")renderBuilder(body);
   else if(tab.id==="personal")renderPersonal(body);
@@ -1616,6 +1833,7 @@ function renderDone(){
 
 function render(){
   renderChrome();
+  document.body.classList.toggle("fs-home",S.view==="shop");
   if(S.view==="checkout")renderCheckout();else if(S.view==="done")renderDone();else renderShop();
 }
 
